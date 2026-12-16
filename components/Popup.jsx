@@ -64,7 +64,10 @@ export default function Popup() {
             // Storage blocked: the popup simply shows again next visit.
         }
         setIsOpen(false);
-        document.body.style.overflow = "auto"; // enable scroll
+        // Clear any scroll lock instead of forcing "auto": overflow:auto turns
+        // <body> into its own scroll box (html has overflow-x: clip), which
+        // breaks every position: sticky section on the page.
+        document.body.style.overflow = "";
     };
 
     if (!isOpen) return null;
