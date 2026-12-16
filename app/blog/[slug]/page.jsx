@@ -1,9 +1,18 @@
-import { fetchPostBySlug } from '@/lib/api'
+import { notFound } from 'next/navigation'
+import { fetchPostBySlug, fetchPostSlugs } from '@/lib/api'
 import { canonicalFor } from '@/lib/metadata'
 import PageHero from '@/components/PageHero'
 import BlogDetailClient from '@/components/BlogDetailClient'
 
-export const revalidate = 300
+// Re-check WordPress for changes once every 24 hours (see lib/api.js).
+export const revalidate = 86400
+
+// Pre-render the latest posts at build time; any other post is rendered on its
+// first visit and then cached for 24 hours like the rest of the site.
+export async function generateStaticParams() {
+  const slugs = await fetchPostSlugs()
+  return slugs.map((slug) => ({ slug }))
+}
 
 export async function generateMetadata({ params }) {
   const { slug } = await params
@@ -27,6 +36,9 @@ export async function generateMetadata({ params }) {
 export default async function BlogDetailPage({ params }) {
   const { slug } = await params
   const post = await fetchPostBySlug(slug)
+
+  // A slug WordPress doesn't know is a real 404, not an empty page.
+  if (!post) notFound()
 
   const heroTitle = post?.title?.rendered?.replace(/<[^>]*>/g, '') || 'Blog Post'
 

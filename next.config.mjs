@@ -39,7 +39,7 @@ const nextConfig = {
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https://api.remotedosimetrist.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://www.gstatic.com https://www.google.com https://*.doubleclick.net",
       "font-src 'self' data:",
-      "connect-src 'self' https://api.remotedosimetrist.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.google.com https://*.doubleclick.net",
+      "connect-src 'self' https://api.remotedosimetrist.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.google.com https://*.doubleclick.net",
       "frame-src 'self' https://www.google.com https://www.googletagmanager.com https://*.doubleclick.net",
       "worker-src 'self' blob:",
       "upgrade-insecure-requests",

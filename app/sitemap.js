@@ -1,6 +1,8 @@
-// Revalidate hourly so newly published / updated WordPress posts reach
-// sitemap.xml without a redeploy.
-export const revalidate = 3600
+import { WP_TAG_ALL, WP_TAG_POSTS } from '@/lib/api'
+
+// Re-check WordPress once every 24 hours, like the rest of the site, so newly
+// published / updated posts reach sitemap.xml without a redeploy.
+export const revalidate = 86400
 
 const API = process.env.NEXT_PUBLIC_API_URL
 
@@ -17,11 +19,11 @@ async function fetchPostPage(page) {
     `${API}wp/v2/posts?page=${page}&per_page=${PER_PAGE}&_fields=${POST_FIELDS}&orderby=modified&order=desc&status=publish`,
     {
       signal: AbortSignal.timeout(30000),
-      next: { revalidate: 3600 },
+      next: { revalidate: 86400, tags: [WP_TAG_ALL, WP_TAG_POSTS] },
     }
   )
 
-  if (!res.ok) return { posts: [], totalPages: 0 }
+  if (!res.ok) throw new Error(`WordPress posts request failed (${res.status})`)
 
   const data = await res.json()
   const totalPages = Number(res.headers.get('x-wp-totalpages')) || 0
@@ -29,26 +31,23 @@ async function fetchPostPage(page) {
   return { posts: Array.isArray(data) ? data : [], totalPages }
 }
 
-// Walks every page of published posts. Never throws — a partial list (or an
-// empty one) is better than a 500 on sitemap.xml.
+// Walks every page of published posts. Throws if WordPress can't be reached,
+// so a failed 24-hour refresh keeps serving the last good sitemap.xml instead
+// of caching one with no blog posts in it.
 async function fetchAllPosts() {
   if (!API) return []
 
   const all = []
 
-  try {
-    const first = await fetchPostPage(1)
-    all.push(...first.posts)
+  const first = await fetchPostPage(1)
+  all.push(...first.posts)
 
-    const totalPages = Math.min(first.totalPages, MAX_PAGES)
+  const totalPages = Math.min(first.totalPages, MAX_PAGES)
 
-    for (let page = 2; page <= totalPages; page++) {
-      const next = await fetchPostPage(page)
-      if (next.posts.length === 0) break
-      all.push(...next.posts)
-    }
-  } catch {
-    // Fall through with whatever we managed to collect.
+  for (let page = 2; page <= totalPages; page++) {
+    const next = await fetchPostPage(page)
+    if (next.posts.length === 0) break
+    all.push(...next.posts)
   }
 
   return all

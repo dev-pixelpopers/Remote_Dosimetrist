@@ -1,16 +1,11 @@
 'use client'
-import dynamic from 'next/dynamic'
 import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 import GetInTouch from './GetInTouch'
+import ReviewSlider from './ReviewSlider'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
-
-const ReviewSlider = dynamic(() => import('./ReviewSlider'), {
-  ssr: false,
-  loading: () => <div className="min-h-[280px] w-full" aria-hidden />,
-})
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
 
@@ -233,11 +228,13 @@ export default function HomeClient({ bannerData }) {
         </div>
       </div>
 
-      {/* ── Section 3 (Desktop Scroll Animation) ── */}
-      {!mobile &&
-        <div className="min-h-[150dvh] hidden lg:block relative">
+      {/* ── Section 3 (Desktop Scroll Animation) ──
+          Both the desktop and mobile versions are server-rendered; CSS
+          (hidden lg:block / lg:hidden) shows the right one, so the content never
+          changes after the page loads. Only the decorative video is skipped on mobile. */}
+      <div className="min-h-[150dvh] hidden lg:block relative">
           <div className="section-3 w-full min-h-dvh overflow-hidden sticky top-0">
-            <video
+            {!mobile && <video
               className="s-3-video absolute inset-0 h-full w-full object-cover origin-center"
               poster="/assets/3rd-sec-video-poster.webp"
               autoPlay
@@ -250,7 +247,7 @@ export default function HomeClient({ bannerData }) {
               {bannerData?.acf?.section_2_fields?.background_video?.url && (
                 <source src={bannerData.acf.section_2_fields.background_video.url} type="video/mp4" />
               )}
-            </video>
+            </video>}
             <div className="s-3-video-overlay absolute inset-0 h-full w-full object-cover bg-[#0A388D] opacity-0 z-2 mix-blend-screen"></div>
             <div className="pt-[93px] z-5 relative">
               <div className="s-3-content flex justify-center flex-col items-center relative z-10 gap-[38px] translate-y-[400px]">
@@ -288,9 +285,7 @@ export default function HomeClient({ bannerData }) {
             </div>
           </div>
         </div>
-      }
-      {mobile &&
-        < div className="w-full flex flex-col justify-center items-center lg:hidden gap-10 py-10">
+      <div className="w-full flex flex-col justify-center items-center lg:hidden gap-10 py-10">
           <div className="w-full flex flex-col justify-center items-center lg:px-30 gap-5">
             <h2 className="text-[28px] lg:text-[40px] font-extrabold text-center text-[#003777]">{bannerData?.acf?.section_2_fields?.heading}</h2>
             <p className="w-full text-[16px] lg:text-[22px] px-8 text-center text-black">
@@ -322,7 +317,6 @@ export default function HomeClient({ bannerData }) {
             </div>
           </div>
         </div>
-      }
 
       {/* ── Section 4 (Wheel — Desktop) ── */}
       <div className="min-h-[200dvh] hidden lg:block">

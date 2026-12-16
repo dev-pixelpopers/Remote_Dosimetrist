@@ -6,6 +6,9 @@ import ReviewSlider from '@/components/ReviewSlider'
 import { fetchPageBySlug } from "@/lib/api";
 import { canonicalFor } from '@/lib/metadata'
 
+// Re-check WordPress for changes once every 24 hours (see lib/api.js).
+export const revalidate = 86400
+
 export async function generateMetadata() {
   const data = await fetchPageBySlug("how-it-works");
 
@@ -20,7 +23,6 @@ export async function generateMetadata() {
 
 export default async function HowItWorksPage() {
   const data = await fetchPageBySlug("how-it-works");
-  console.log(data);
   return (
     <section className="ip-page-enter ip-grain">
       <PageHero

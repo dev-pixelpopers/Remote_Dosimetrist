@@ -10,6 +10,9 @@ import {
 } from '@/components/SiteIcons'
 import { canonicalFor } from '@/lib/metadata'
 
+// Re-check WordPress for changes once every 24 hours (see lib/api.js).
+export const revalidate = 86400
+
 export async function generateMetadata() {
   const data = await fetchPageBySlug("contact-us");
 

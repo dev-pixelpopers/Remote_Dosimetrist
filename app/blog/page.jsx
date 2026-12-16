@@ -3,7 +3,8 @@ import { canonicalFor } from '@/lib/metadata'
 import PageHero from '@/components/PageHero'
 import BlogListClient from '@/components/BlogListClient'
 
-export const revalidate = 300
+// Re-check WordPress for changes once every 24 hours (see lib/api.js).
+export const revalidate = 86400
 
 export async function generateMetadata() {
   const data = await fetchPageBySlug('home')

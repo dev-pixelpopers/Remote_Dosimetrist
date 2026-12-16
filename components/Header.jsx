@@ -40,7 +40,7 @@ export default function Header() {
     <header className="relative w-full bg-white z-20">
       <div
         ref={wrapperRef}
-        className="mx-auto px-6 4xl:px-35 flex items-center justify-between h-20 py-5.5 relative -top-20"
+        className="mx-auto px-6 4xl:px-35 flex items-center justify-between h-20 py-5.5 relative site-header-bar"
         style={{ transition: 'top 1s ease-in' }}
       >
         {/* Desktop left nav */}

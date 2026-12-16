@@ -7,6 +7,9 @@ import GetInTouch from '@/components/GetInTouch'
 import ReviewSlider from '@/components/ReviewSlider'
 import Image from 'next/image';
 
+// Re-check WordPress for changes once every 24 hours (see lib/api.js).
+export const revalidate = 86400
+
 export async function generateMetadata() {
   const data = await fetchPageBySlug("about-us");
 

@@ -2,7 +2,8 @@ import HomeClient from '@/components/HomeClient'
 import { fetchPageBySlug } from "@/lib/api";
 import { canonicalFor } from '@/lib/metadata'
 
-export const revalidate = 300;
+// Re-check WordPress for changes once every 24 hours (see lib/api.js).
+export const revalidate = 86400
 
 const getHomeData = async () => {
   return await fetchPageBySlug("home");

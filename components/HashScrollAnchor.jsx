@@ -7,8 +7,8 @@ import { usePathname } from 'next/navigation'
  *
  * The browser scrolls to a hash target as soon as it exists, but content above
  * it is still growing at that point: lazy images have no reserved height, the
- * `ssr: false` ReviewSlider swaps its short placeholder for the real slider,
- * and GSAP's ScrollTrigger re-measures on load. Every one of those pushes the
+ * review slider lays itself out once Swiper initialises, and GSAP's
+ * ScrollTrigger re-measures on load. Every one of those pushes the
  * target further down the document, so a scroll position that was correct on
  * arrival ends up showing an earlier section instead.
  *

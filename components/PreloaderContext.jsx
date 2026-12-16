@@ -7,14 +7,17 @@ const PreloaderContext = createContext({
   markShown: () => {},
 })
 
-export function PreloaderProvider({ children }) {
-  const [alreadyShown, setAlreadyShown] = useState(false)
-  const [checked, setChecked] = useState(false)
+// `enabled` is false when the light preloader is in use (lib/preloaderConfig.js):
+// the animated intro never runs, so everything that waits on it starts as "shown".
+export function PreloaderProvider({ children, enabled = true }) {
+  const [alreadyShown, setAlreadyShown] = useState(!enabled)
+  const [checked, setChecked] = useState(!enabled)
 
   useEffect(() => {
+    if (!enabled) return
     setAlreadyShown(sessionStorage.getItem('preloaderShown') === 'true')
     setChecked(true)
-  }, [])
+  }, [enabled])
 
   const markShown = () => {
     sessionStorage.setItem('preloaderShown', 'true')
