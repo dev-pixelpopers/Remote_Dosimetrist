@@ -17,6 +17,9 @@ const nextConfig = {
   },
   experimental: {
     optimizePackageImports: ['swiper'],
+    // Put the (small) site CSS straight into the HTML instead of separate
+    // render-blocking files: first paint no longer waits for extra requests.
+    inlineCss: true,
   },
   async headers() {
     // ---- Content-Security-Policy ----

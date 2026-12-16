@@ -4,7 +4,6 @@ import { canonicalFor } from '@/lib/metadata'
 import PageHero from '@/components/PageHero'
 import SectionReveal from '@/components/SectionReveal'
 import GetInTouch from '@/components/GetInTouch'
-import ReviewSlider from '@/components/ReviewSlider'
 import Image from 'next/image';
 
 // Re-check WordPress for changes once every 24 hours (see lib/api.js).
@@ -135,7 +134,7 @@ export default async function AboutPage() {
                   <a href={data?.acf?.section_2_fields?.left_top_box.button.url} className="ip-btn ip-btn-outline w-fit">{data?.acf?.section_2_fields?.left_top_box.button.title} <span>→</span></a>
                 </div>
                 <div className="ip-image-wrap">
-                  <img src={data?.acf?.section_2_fields?.left_bottom_box.image.url} alt={data?.acf?.section_2_fields?.left_bottom_box.image.alt} className="w-full object-cover h-[200px] md:h-[300px]" />
+                  <img loading="lazy" decoding="async" src={data?.acf?.section_2_fields?.left_bottom_box.image.url} alt={data?.acf?.section_2_fields?.left_bottom_box.image.alt} className="w-full object-cover h-[200px] md:h-[300px]" />
                 </div>
               </div>
             </SectionReveal>
@@ -143,7 +142,7 @@ export default async function AboutPage() {
             <SectionReveal direction="right">
               <div
                 className="sr-item h-full relative isolate flex flex-col justify-start p-6 md:p-12 gap-8 rounded-[32px] bg-no-repeat bg-cover bg-center min-h-[400px] md:min-h-[700px]"
-                style={{ backgroundImage: 'url(/assets/about-bg.jpg)', backgroundPosition: 'left', backgroundSize: 'cover' }}
+                style={{ backgroundImage: 'url(/assets/about-bg.webp)', backgroundPosition: 'left', backgroundSize: 'cover' }}
               >
                 <div className="absolute inset-0 rounded-[32px] pointer-events-none" style={{ backgroundImage: `url(${data?.acf?.section_2_fields?.right_box.image.url})` }}></div>
                 <div className="z-10 flex flex-col gap-8">
@@ -182,7 +181,7 @@ export default async function AboutPage() {
           </SectionReveal>
           <SectionReveal direction="right" parallax>
             <div className="sr-item ip-image-wrap">
-              <img src={data?.acf?.section_3_fields?.image.url} alt={data?.acf?.section_3_fields?.image.alt} className="w-full object-cover h-[260px] md:h-[580px]" />
+              <img loading="lazy" decoding="async" src={data?.acf?.section_3_fields?.image.url} alt={data?.acf?.section_3_fields?.image.alt} className="w-full object-cover h-[260px] md:h-[580px]" />
             </div>
           </SectionReveal>
         </div>
@@ -197,7 +196,7 @@ export default async function AboutPage() {
         <div className="max-w-[1400px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-16 items-center relative z-10">
           <SectionReveal direction="left" parallax>
             <div className="sr-item ip-image-wrap">
-              <img src={data?.acf?.section_4_fields?.image.url} alt={data?.acf?.section_4_fields?.image.alt} className="w-full object-cover h-[260px] md:h-[580px]" />
+              <img loading="lazy" decoding="async" src={data?.acf?.section_4_fields?.image.url} alt={data?.acf?.section_4_fields?.image.alt} className="w-full object-cover h-[260px] md:h-[580px]" />
             </div>
           </SectionReveal>
           <SectionReveal direction="right">
@@ -214,11 +213,7 @@ export default async function AboutPage() {
         </div>
       </div>
 
-      <div
-        className="review-section w-full"
-        style={{ backgroundImage: 'url("/assets/18773521_6022556_Artboard 1.png")', backgroundRepeat: 'no-repeat', backgroundPosition: 'center' }}
-      >
-        <ReviewSlider data={null} />
+      <div className="review-section review-section-bg w-full">
         <GetInTouch data={null} />
       </div>
     </section>

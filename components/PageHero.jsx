@@ -3,6 +3,7 @@ import React, { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Link from 'next/link'
+import Image from 'next/image'
 import { usePreloader } from './PreloaderContext'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -111,7 +112,17 @@ export default function PageHero({ title, subtitle, breadcrumb }) {
 
   return (
     <div className="inner-hero" ref={heroRef}>
-      <div className="inner-hero-bg" ref={bgRef}></div>
+      <div className="inner-hero-bg" ref={bgRef}>
+        {/* Largest element on every inner page: preloaded at high priority. */}
+        <Image
+          src="/assets/inner-hero-bg.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+      </div>
       <div className="inner-hero-grain"></div>
       <div className="inner-hero-orb inner-hero-orb-1"></div>
       <div className="inner-hero-orb inner-hero-orb-2"></div>

@@ -36,31 +36,36 @@ export default function RootLayout({ children }) {
     <html lang="en" className={montserrat.variable} suppressHydrationWarning>
       <head>
         <meta name="google-site-verification" content="7_n7SeloGYX-tn3PCX6tDGelNFJxobTu6ChgyLQJC88" />
-        <Script id="gtm" strategy='lazyOnload' >
+        {/* Google Tag Manager. GTM-M5C8BSRH already contains the GA4 Google tag
+            (G-TD9VV5JEXC), so gtag.js is not loaded separately any more: doing both
+            sent every page view twice. GTM starts on the visitor's first scroll,
+            tap, click or key press, or 5s after the page has loaded, so it no
+            longer competes with the page itself while it loads. */}
+        <Script id="gtm" strategy="afterInteractive">
           {`
-    (function(w,d,s,l,i){
-      w[l]=w[l]||[];
-      w[l].push({'gtm.start': new Date().getTime(), event:'gtm.js'});
-      var f=d.getElementsByTagName(s)[0],
-      j=d.createElement(s),
-      dl=l!='dataLayer'?'&l='+l:'';
-      j.async=true;
-      j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
-      f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-M5C8BSRH');
-  `}
-        </Script>
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-TD9VV5JEXC"
-          strategy='lazyOnload'
-        />
-
-        <Script id="ga4-init" strategy='lazyOnload' >
-          {`
-     window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-TD9VV5JEXC');
+    (function () {
+      var started = false;
+      var events = ['scroll', 'pointerdown', 'keydown', 'touchstart', 'mousemove'];
+      function start() {
+        if (started) return;
+        started = true;
+        events.forEach(function (e) { window.removeEventListener(e, start); });
+        (function(w,d,s,l,i){
+          w[l]=w[l]||[];
+          w[l].push({'gtm.start': new Date().getTime(), event:'gtm.js'});
+          var f=d.getElementsByTagName(s)[0],
+          j=d.createElement(s),
+          dl=l!='dataLayer'?'&l='+l:'';
+          j.async=true;
+          j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+          f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','GTM-M5C8BSRH');
+      }
+      events.forEach(function (e) { window.addEventListener(e, start, { passive: true }); });
+      function startLater() { setTimeout(start, 5000); }
+      if (document.readyState === 'complete') startLater();
+      else window.addEventListener('load', startLater);
+    })();
   `}
         </Script>
         <script

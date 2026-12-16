@@ -1,19 +1,13 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState } from "react";
+import { getRecaptchaToken, warmRecaptcha } from "@/lib/recaptcha";
 // import ReCAPTCHA from "react-google-recaptcha";
 
 export default function ContactForm() {
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState(null);
 
-  useEffect(() => {
-    if (document.querySelector('script[src*="recaptcha/api.js"]')) return;
-    const script = document.createElement("script");
-    script.src = `https://www.google.com/recaptcha/api.js?render=${process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY}`;
-    script.async = true;
-    document.body.appendChild(script);
-  }, []);
   //   const recaptchaRef = useRef();
 
   const showStatus = (msg, type = "error") => {
@@ -33,27 +27,10 @@ export default function ContactForm() {
 
     setLoading(true);
 
-    if (typeof window === "undefined" || !window.grecaptcha) {
-      showStatus("reCAPTCHA not loaded yet, please try again");
-      setLoading(false);
-      return;
-    }
-
     let token;
     try {
-      token = await new Promise((resolve, reject) => {
-        window.grecaptcha.ready(async () => {
-          try {
-            const t = await window.grecaptcha.execute(
-              process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY,
-              { action: "contact" }
-            );
-            resolve(t);
-          } catch (err) {
-            reject(err);
-          }
-        });
-      });
+      // Loads reCAPTCHA now if the visitor never focused the form first.
+      token = await getRecaptchaToken("contact");
     } catch (err) {
       console.error("reCAPTCHA error:", err);
       showStatus("reCAPTCHA verification failed");
@@ -99,7 +76,7 @@ export default function ContactForm() {
 
   return (
     <>
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+      <form onSubmit={handleSubmit} onFocus={warmRecaptcha} className="flex flex-col gap-4">
         <input name="name" placeholder="Full Name" className="ip-form-input" required />
         <input name="email" type="email" placeholder="Email Address" className="ip-form-input" required />
         <input name="phone" placeholder="Phone Number" className="ip-form-input" />

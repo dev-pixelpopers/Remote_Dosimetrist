@@ -1,10 +1,38 @@
 'use client'
+import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { IconLinkedin, IconFacebook, IconInstagram, IconTwitter } from '@/components/SiteIcons'
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+
+  // The Google Maps embed pulls in Maps scripts, tiles and a web font. The
+  // browser's own loading="lazy" starts it far too early, so only add the
+  // iframe once the footer is about to scroll into view.
+  const mapBoxRef = useRef(null)
+  const [showMap, setShowMap] = useState(false)
+
+  useEffect(() => {
+    const el = mapBoxRef.current
+    if (!el) return
+    if (!('IntersectionObserver' in window)) {
+      setShowMap(true)
+      return
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShowMap(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: '300px 0px' }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <footer className="w-full bg-white relative">
       {/* Content Section */}
@@ -50,8 +78,8 @@ export default function Footer() {
           {/* Our Location */}
           <div className="flex flex-col items-center md:items-start mx-auto w-full">
             <h3 className="text-[#003777] font-bold text-xl tracking-widest mb-6 uppercase">Our Location</h3>
-            <div className="w-full h-48 bg-gray-200 overflow-hidden relative">
-              <iframe
+            <div ref={mapBoxRef} className="w-full h-48 bg-gray-200 overflow-hidden relative">
+              {showMap && <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d172152.96028656402!2d-122.5046031028646!3d47.608828458612244!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5490102c93e83355%3A0x102565466944d59a!2sSeattle%2C%20WA%2C%20USA!5e0!3m2!1sen!2s!4v1774540477222!5m2!1sen!2s"
                 width="100%"
                 height="100%"
@@ -60,7 +88,7 @@ export default function Footer() {
                 loading="lazy"
                 title="Remote Dosimetrist Location - Seattle, WA"
                 className="opacity-70 grayscale"
-              ></iframe>
+              ></iframe>}
             </div>
           </div>
         </div>

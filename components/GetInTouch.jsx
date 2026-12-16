@@ -1,5 +1,6 @@
 'use client'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import { getRecaptchaToken, warmRecaptcha } from '@/lib/recaptcha'
 import FaqAccordionList from './FaqAccordionList'
 
 export default function GetInTouch({ data, faqLimit, faqViewAllHref }) {
@@ -7,13 +8,6 @@ export default function GetInTouch({ data, faqLimit, faqViewAllHref }) {
   const [toast, setToast] = useState(null)
   const [sent, setSent] = useState(false)
 
-  useEffect(() => {
-    if (document.querySelector('script[src*="recaptcha/api.js"]')) return;
-    const script = document.createElement("script");
-    script.src = `https://www.google.com/recaptcha/api.js?render=${process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY}`;
-    script.async = true;
-    document.body.appendChild(script);
-  }, []);
 
   if (!data) return null
 
@@ -26,27 +20,10 @@ export default function GetInTouch({ data, faqLimit, faqViewAllHref }) {
     setToast(null)
     setLoading(true);
 
-    if (typeof window === "undefined" || !window.grecaptcha) {
-      showToast("reCAPTCHA not loaded yet, please try again");
-      setLoading(false);
-      return;
-    }
-
     let token;
     try {
-      token = await new Promise((resolve, reject) => {
-        window.grecaptcha.ready(async () => {
-          try {
-            const t = await window.grecaptcha.execute(
-              process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY,
-              { action: "contact" }
-            );
-            resolve(t);
-          } catch (err) {
-            reject(err);
-          }
-        });
-      });
+      // Loads reCAPTCHA now if the visitor never focused the form first.
+      token = await getRecaptchaToken("contact");
     } catch (err) {
       console.error("reCAPTCHA error:", err);
       showToast("reCAPTCHA verification failed");
@@ -88,7 +65,7 @@ export default function GetInTouch({ data, faqLimit, faqViewAllHref }) {
   return (
     <div className="bg-[#003777]/9 px-6 md:px-16 lg:px-28 py-12 md:py-20 w-full home-form relative" id="get-in-touch">
       <div className="flex flex-col lg:flex-row justify-between gap-12 md:gap-16">
-        <form onSubmit={handleSubmit} className="w-full flex flex-col lg:gap-4 gap-10 items-start">
+        <form onSubmit={handleSubmit} onFocus={warmRecaptcha} className="w-full flex flex-col lg:gap-4 gap-10 items-start">
           <div className="flex flex-col lg:gap-2 gap-6">
             <p className="text-[18px] md:text-[22px] text-white px-5 py-1 bg-[#003777] w-fit">{data.sub_heading}</p>
             <div>

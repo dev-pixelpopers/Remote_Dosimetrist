@@ -2,7 +2,6 @@ import React from 'react'
 import PageHero from '@/components/PageHero'
 import SectionReveal from '@/components/SectionReveal'
 import GetInTouch from '@/components/GetInTouch'
-import ReviewSlider from '@/components/ReviewSlider'
 import { fetchPageBySlug } from "@/lib/api";
 import { canonicalFor } from '@/lib/metadata'
 
@@ -62,7 +61,7 @@ export default async function SystemsPage() {
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-16 items-center">
                       <div className={isEven ? 'lg:order-1' : 'lg:order-2'}>
                         <div className="ip-image-wrap relative">
-                          <img src={system.image.url} alt={system.image.alt} className="w-full object-cover object-center h-[260px] md:h-[480px]" />
+                          <img loading="lazy" decoding="async" src={system.image.url} alt={system.image.alt} className="w-full object-cover object-center h-[260px] md:h-[480px]" />
                           <div className="absolute bottom-5 left-6 z-10">
                             <div className="w-11 h-11 rounded-xl flex items-center justify-center text-white text-[14px] font-bold" style={{ background: 'rgba(255,255,255,0.15)', backdropFilter: 'blur(8px)', border: '1px solid rgba(255,255,255,0.20)' }}>
                               {num}
@@ -103,7 +102,7 @@ export default async function SystemsPage() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 w-full max-w-5xl">
           {data?.acf?.section_3_fields.systems.map((logo) => (
             <div key={logo.text} className="flex flex-col justify-between items-center border rounded-2xl border-gray-200 p-4 md:p-6 gap-4">
-              <img src={logo.image.url} alt={logo.image.alt} className="w-full max-h-20 object-contain" />
+              <img loading="lazy" decoding="async" src={logo.image.url} alt={logo.image.alt} className="w-full max-h-20 object-contain" />
               <span className="text-[#003777] text-sm md:text-[16px] font-bold -tracking-[0.2px] text-center">{logo.text}</span>
             </div>
           ))}
@@ -113,8 +112,7 @@ export default async function SystemsPage() {
         </a>
       </div>
 
-      <div className="review-section w-full" style={{ backgroundImage: 'url("/assets/18773521_6022556_Artboard 1.png")', backgroundRepeat: 'no-repeat', backgroundPosition: 'center' }}>
-        <ReviewSlider data={null} />
+      <div className="review-section review-section-bg w-full">
         <GetInTouch data={null} />
       </div>
     </section>

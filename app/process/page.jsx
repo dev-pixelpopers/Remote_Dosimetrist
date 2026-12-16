@@ -2,7 +2,6 @@ import React from 'react'
 import PageHero from '@/components/PageHero'
 import SectionReveal from '@/components/SectionReveal'
 import GetInTouch from '@/components/GetInTouch'
-import ReviewSlider from '@/components/ReviewSlider'
 import { fetchPageBySlug } from "@/lib/api";
 import { canonicalFor } from '@/lib/metadata'
 
@@ -74,7 +73,7 @@ export default async function ProcessPage() {
         <div className="max-w-[1400px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-16 items-center relative z-10">
           <SectionReveal direction="left" parallax>
             <div className="sr-item ip-image-wrap">
-              <img src={data?.acf?.section_2_fields?.image.url} alt={data?.acf?.section_2_fields?.image.alt} className="w-full object-cover h-[260px] md:h-[480px]" />
+              <img loading="lazy" decoding="async" src={data?.acf?.section_2_fields?.image.url} alt={data?.acf?.section_2_fields?.image.alt} className="w-full object-cover h-[260px] md:h-[480px]" />
             </div>
           </SectionReveal>
           <SectionReveal direction="right">
@@ -102,7 +101,7 @@ export default async function ProcessPage() {
         <div className="max-w-[1400px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-16 items-center relative z-10">
           <SectionReveal direction="right" className="lg:order-2" parallax>
             <div className="sr-item ip-image-wrap">
-              <img src={data?.acf?.section_3_fields?.image.url} alt={data?.acf?.section_3_fields?.image.alt} className="w-full object-cover h-[260px] md:h-[480px]" />
+              <img loading="lazy" decoding="async" src={data?.acf?.section_3_fields?.image.url} alt={data?.acf?.section_3_fields?.image.alt} className="w-full object-cover h-[260px] md:h-[480px]" />
             </div>
           </SectionReveal>
           <SectionReveal direction="left" className="lg:order-1">
@@ -123,8 +122,7 @@ export default async function ProcessPage() {
         </div>
       </div>
 
-      <div className="review-section w-full" style={{ backgroundImage: 'url("/assets/18773521_6022556_Artboard 1.png")', backgroundRepeat: 'no-repeat', backgroundPosition: 'center' }}>
-        <ReviewSlider data={null} />
+      <div className="review-section review-section-bg w-full">
         <GetInTouch data={null} />
       </div>
     </section>

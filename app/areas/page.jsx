@@ -2,7 +2,6 @@ import React from 'react'
 import PageHero from '@/components/PageHero'
 import SectionReveal from '@/components/SectionReveal'
 import GetInTouch from '@/components/GetInTouch'
-import ReviewSlider from '@/components/ReviewSlider'
 import { fetchPageBySlug } from "@/lib/api";
 import { canonicalFor } from '@/lib/metadata'
 
@@ -66,7 +65,7 @@ export default async function AreasPage() {
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-16 items-center">
                       <div className={isEven ? 'lg:order-1' : 'lg:order-2'}>
                         <div className="ip-image-wrap relative">
-                          <img src={area.image.url} alt={area.image.alt} className="w-full object-cover object-center h-[260px] md:h-[480px]" />
+                          <img loading="lazy" decoding="async" src={area.image.url} alt={area.image.alt} className="w-full object-cover object-center h-[260px] md:h-[480px]" />
                           <div className="absolute bottom-5 left-6 z-10">
                             <div className="w-11 h-11 rounded-xl flex items-center justify-center text-white text-[14px] font-bold" style={{ background: 'rgba(255,255,255,0.15)', backdropFilter: 'blur(8px)', border: '1px solid rgba(255,255,255,0.20)' }}>
                               {num}
@@ -126,8 +125,7 @@ export default async function AreasPage() {
         </div>
       </div>
 
-      <div className="review-section w-full" style={{ backgroundImage: 'url("/assets/18773521_6022556_Artboard 1.png")', backgroundRepeat: 'no-repeat', backgroundPosition: 'center' }}>
-        <ReviewSlider data={null} />
+      <div className="review-section review-section-bg w-full">
         <GetInTouch data={null} />
       </div>
     </section>

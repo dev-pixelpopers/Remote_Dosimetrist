@@ -13,7 +13,12 @@ export default function HomeClient({ bannerData }) {
   // const API = process.env.NEXT_PUBLIC_API_URL
   // const [bannerData, setBannerData] = useState(null)
   const [mobile, setMobile] = useState(false);
+  // Section 3 only shows from the lg breakpoint (1024px). Its video and poster
+  // are attached only once we know we're on a desktop-sized screen, so phones
+  // never download them (they used to compete with the banner image).
+  const [isDesktop, setIsDesktop] = useState(false);
   const videoRef = useRef(null)
+  const s3VideoRef = useRef(null)
   const [showBannerVideo, setShowBannerVideo] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
 
@@ -31,7 +36,13 @@ export default function HomeClient({ bannerData }) {
 
   useEffect(() => {
     setMobile(window.innerWidth <= 768)
+    setIsDesktop(window.matchMedia('(min-width: 1024px)').matches)
   }, [])
+
+  // The <source> is added after the first render, so tell the video to pick it up.
+  useEffect(() => {
+    if (isDesktop && s3VideoRef.current) s3VideoRef.current.load()
+  }, [isDesktop])
 
   useEffect(() => {
     const loadVideo = () => setShowBannerVideo(true);
@@ -231,12 +242,15 @@ export default function HomeClient({ bannerData }) {
       {/* ── Section 3 (Desktop Scroll Animation) ──
           Both the desktop and mobile versions are server-rendered; CSS
           (hidden lg:block / lg:hidden) shows the right one, so the content never
-          changes after the page loads. Only the decorative video is skipped on mobile. */}
+          changes after the page loads. The decorative video element is always
+          there (GSAP animates it), but its poster and source are only attached
+          on desktop-sized screens. */}
       <div className="min-h-[150dvh] hidden lg:block relative">
           <div className="section-3 w-full min-h-dvh overflow-hidden sticky top-0">
-            {!mobile && <video
+            <video
+              ref={s3VideoRef}
               className="s-3-video absolute inset-0 h-full w-full object-cover origin-center"
-              poster="/assets/3rd-sec-video-poster.webp"
+              poster={isDesktop ? '/assets/3rd-sec-video-poster.webp' : undefined}
               autoPlay
               muted
               loop
@@ -244,10 +258,10 @@ export default function HomeClient({ bannerData }) {
               preload="none"
               style={{ width: '35%', left: '32.5%', height: '65%', top: '37%' }}
             >
-              {bannerData?.acf?.section_2_fields?.background_video?.url && (
+              {isDesktop && bannerData?.acf?.section_2_fields?.background_video?.url && (
                 <source src={bannerData.acf.section_2_fields.background_video.url} type="video/mp4" />
               )}
-            </video>}
+            </video>
             <div className="s-3-video-overlay absolute inset-0 h-full w-full object-cover bg-[#0A388D] opacity-0 z-2 mix-blend-screen"></div>
             <div className="pt-[93px] z-5 relative">
               <div className="s-3-content flex justify-center flex-col items-center relative z-10 gap-[38px] translate-y-[400px]">

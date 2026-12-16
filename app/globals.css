@@ -275,6 +275,15 @@ button:focus-visible {
   font-size: 26px;
 }
 
+/* Reviews backdrop on inner pages. Only applied when the wrapper has content:
+   today those pages render no reviews, so the image was a 708 KB download for an
+   empty, zero-height box. Uses the same compressed WebP as the home page. */
+.review-section-bg:not(:empty) {
+  background-image: url('/assets/18773521_6022556_Artboard-new.webp');
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
 .review-section img {
   transform: unset !important;
 }
@@ -554,11 +563,11 @@ button:focus-visible {
 .inner-hero-bg {
   position: absolute;
   inset: 0;
-  background-image: url('/assets/bg-fourth-section.png');
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
-  opacity: 0.55;
+  /* The image is a next/image <Image fill priority> inside this div
+     (components/PageHero.jsx), so it is preloaded and served as a sized AVIF.
+     inner-hero-bg.jpg is bg-fourth-section.png already drawn at 55% opacity on
+     #003777 (this hero's background colour): it looks the same as before but,
+     with no transparency, compresses to a fraction of the size. */
   z-index: 0;
   will-change: transform;
 }
