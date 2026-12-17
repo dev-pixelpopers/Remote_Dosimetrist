@@ -5,6 +5,7 @@ import PageHero from '@/components/PageHero'
 import SectionReveal from '@/components/SectionReveal'
 import GetInTouch from '@/components/GetInTouch'
 import Image from 'next/image';
+import { siteHref } from '@/lib/links'
 
 // Re-check WordPress for changes once every 24 hours (see lib/api.js).
 export const revalidate = 86400
@@ -131,7 +132,7 @@ export default async function AboutPage() {
                   <p className="text-white/90 text-[16px] md:text-[18px] leading-[28px] md:leading-[30px]">
                     {data?.acf?.section_2_fields?.left_top_box.description_2}
                   </p>
-                  <a href={data?.acf?.section_2_fields?.left_top_box.button.url} className="ip-btn ip-btn-outline w-fit">{data?.acf?.section_2_fields?.left_top_box.button.title} <span>→</span></a>
+                  <a href={siteHref(data?.acf?.section_2_fields?.left_top_box.button.url)} className="ip-btn ip-btn-outline w-fit">{data?.acf?.section_2_fields?.left_top_box.button.title} <span>→</span></a>
                 </div>
                 <div className="ip-image-wrap">
                   <img loading="lazy" decoding="async" src={data?.acf?.section_2_fields?.left_bottom_box.image.url} alt={data?.acf?.section_2_fields?.left_bottom_box.image.alt} className="w-full object-cover h-[200px] md:h-[300px]" />
@@ -153,7 +154,7 @@ export default async function AboutPage() {
                   <p className="text-white/90 text-[16px] md:text-[18px] leading-[28px] md:leading-[30px]">
                     {data?.acf?.section_2_fields?.right_box.description_2}
                   </p>
-                  <a href={data?.acf?.section_2_fields?.right_box.button.url} className="ip-btn ip-btn-outline w-fit">{data?.acf?.section_2_fields?.right_box.button.title} <span>→</span></a>
+                  <a href={siteHref(data?.acf?.section_2_fields?.right_box.button.url)} className="ip-btn ip-btn-outline w-fit">{data?.acf?.section_2_fields?.right_box.button.title} <span>→</span></a>
                 </div>
               </div>
             </SectionReveal>

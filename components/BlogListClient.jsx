@@ -77,7 +77,7 @@ export default function BlogListClient({ posts }) {
 
           return (
             <div className="sr-item" key={post.id || index}>
-              <Link href={`/blog/${slug}`} className="block" style={{ textDecoration: 'none', color: 'inherit' }}>
+              <Link href={`/blog/${slug}/`} className="block" style={{ textDecoration: 'none', color: 'inherit' }}>
                 <article className="blog-card">
                   <div className="blog-card-image">
                     {featuredImage ? (

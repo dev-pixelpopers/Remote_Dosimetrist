@@ -1,8 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   /* config options here */
-  // ensure trailing slashes on all routes
   output: "standalone",
+  // Every page URL ends in a slash (/about/). Next.js's own redirect for a
+  // missing slash is a 308; middleware.js does it as a 301 instead, so the
+  // built-in one is switched off here.
   trailingSlash: true,
   skipTrailingSlashRedirect: true,
   images: {

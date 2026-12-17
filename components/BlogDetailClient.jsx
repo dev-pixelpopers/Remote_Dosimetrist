@@ -76,7 +76,7 @@ export default function BlogDetailClient({ post }) {
         <div className="max-w-[860px] mx-auto px-6 relative z-10">
           <SectionReveal>
             <div className="sr-item">
-              <Link href="/blog" className="blog-back-link">
+              <Link href="/blog/" className="blog-back-link">
                 <span>←</span> Back to Blog
               </Link>
             </div>

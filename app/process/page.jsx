@@ -4,6 +4,7 @@ import SectionReveal from '@/components/SectionReveal'
 import GetInTouch from '@/components/GetInTouch'
 import { fetchPageBySlug } from "@/lib/api";
 import { canonicalFor } from '@/lib/metadata'
+import { siteHref } from '@/lib/links'
 
 // Re-check WordPress for changes once every 24 hours (see lib/api.js).
 export const revalidate = 86400
@@ -55,7 +56,7 @@ export default async function ProcessPage() {
                   </div>
                   <h3 className="text-[#003777] text-xl md:text-[26px] font-bold -tracking-[0.5px]">{method.method_heading}</h3>
                   <p className="text-[#434961] text-[16px] md:text-[17px] leading-[26px] md:leading-[28px] max-w-[440px]">{method.description}</p>
-                  <a href={method.learn_more.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-[#003777] font-semibold text-[14px] hover:text-[#0E3CF6] transition-colors mt-auto">
+                  <a href={siteHref(method.learn_more.url)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-[#003777] font-semibold text-[14px] hover:text-[#0E3CF6] transition-colors mt-auto">
                     {method.learn_more.title} <span>→</span>
                   </a>
                 </div>
@@ -116,7 +117,7 @@ export default async function ProcessPage() {
                   </p>
                 ))
               }
-              <a href={data?.acf?.section_3_fields?.button.url} className="ip-btn ip-btn-primary w-fit mt-3">{data?.acf?.section_3_fields?.button.title} <span>→</span></a>
+              <a href={siteHref(data?.acf?.section_3_fields?.button.url)} className="ip-btn ip-btn-primary w-fit mt-3">{data?.acf?.section_3_fields?.button.title} <span>→</span></a>
             </div>
           </SectionReveal>
         </div>

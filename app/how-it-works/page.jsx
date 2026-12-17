@@ -4,6 +4,7 @@ import SectionReveal from '@/components/SectionReveal'
 import GetInTouch from '@/components/GetInTouch'
 import { fetchPageBySlug } from "@/lib/api";
 import { canonicalFor } from '@/lib/metadata'
+import { siteHref } from '@/lib/links'
 
 // Re-check WordPress for changes once every 24 hours (see lib/api.js).
 export const revalidate = 86400
@@ -88,7 +89,7 @@ export default async function HowItWorksPage() {
                   </div>
                 ))
               }
-              <a href={data?.acf?.section_2_fields?.button.url} className="ip-btn ip-btn-primary w-fit mt-3">{data?.acf?.section_2_fields?.button.title} <span>→</span></a>
+              <a href={siteHref(data?.acf?.section_2_fields?.button.url)} className="ip-btn ip-btn-primary w-fit mt-3">{data?.acf?.section_2_fields?.button.title} <span>→</span></a>
             </div>
           </SectionReveal>
         </div>

@@ -4,6 +4,7 @@ import SectionReveal from '@/components/SectionReveal'
 import GetInTouch from '@/components/GetInTouch'
 import { fetchPageBySlug } from "@/lib/api";
 import { canonicalFor } from '@/lib/metadata'
+import { siteHref } from '@/lib/links'
 
 // Re-check WordPress for changes once every 24 hours (see lib/api.js).
 export const revalidate = 86400
@@ -81,7 +82,7 @@ export default async function SystemsPage() {
                               <p key={i} className="text-[#434961] text-[16px] md:text-[18px] leading-[28px] md:leading-[32px] -tracking-[0.2px] max-w-[560px]">{t.description}</p>
                             )
                           )}
-                          <a href={system.button.url} className="ip-btn ip-btn-primary w-fit mt-3">{system.button.title} <span>→</span></a>
+                          <a href={siteHref(system.button.url)} className="ip-btn ip-btn-primary w-fit mt-3">{system.button.title} <span>→</span></a>
                         </div>
                       </div>
                     </div>
@@ -107,7 +108,7 @@ export default async function SystemsPage() {
             </div>
           ))}
         </div>
-        <a href={data?.acf?.section_3_fields.button.url} className="ip-btn ip-btn-primary w-fit mt-3">
+        <a href={siteHref(data?.acf?.section_3_fields.button.url)} className="ip-btn ip-btn-primary w-fit mt-3">
           {data?.acf?.section_3_fields.button.title} <span>→</span>
         </a>
       </div>

@@ -24,7 +24,7 @@ export default function Popup() {
         // (e.g. "/#get-in-touch" from an inner page) — they came here to act.
         const arrivedViaHash = window.location.hash.length > 1;
 
-        if (alreadySeen || arrivedViaHash || pathname === "/contact") return;
+        if (alreadySeen || arrivedViaHash || pathname?.replace(/\/$/, "") === "/contact") return;
 
         timerTriggeredRef.current = false;
         let rafId = null;
@@ -97,7 +97,7 @@ export default function Popup() {
                         We are so confident that you will appreciate and value our services, that we will create radiation plans for FREE for the first month from the date of the signed contract (maximum 2 plans per week for the first month).  In essence, it’s a “try before you buy” structure with no strings attached!
                     </p>
                     <div className="flex flex-col lg:flex-row gap-2 justify-center items-center">
-                        <a href="/contact" className="ip-btn ip-btn-primary gap-[3px]! ">Get In Touch <span>→</span></a>
+                        <a href="/contact/" className="ip-btn ip-btn-primary gap-[3px]! ">Get In Touch <span>→</span></a>
                         <button className="ip-btn ip-btn-primary" onClick={closePopup}>
                             Not! Just Yet.
                         </button>

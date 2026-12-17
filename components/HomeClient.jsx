@@ -6,6 +6,7 @@ import ReviewSlider from './ReviewSlider'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
+import { siteHref } from '@/lib/links'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
 
@@ -26,7 +27,7 @@ export default function HomeClient({ bannerData }) {
     heading: 'Head & Neck',
     para: 'Head and neck cancers have often been associated with very difficult and time-consuming radiation',
     button_title: 'Discover More',
-    button_url: '/contact',
+    button_url: '/contact/',
   })
 
   const handleHover = (e) => {
@@ -219,7 +220,7 @@ export default function HomeClient({ bannerData }) {
               <p className="w-full px-5 text-center text-[16px] lg:text-[22px] lg:leading-8 leading-5 tracking-[-0.65px]">
                 {bannerData?.acf?.section_1_fields?.description}
               </p>
-              <a href={bannerData?.acf?.section_1_fields?.button?.url} className="ip-btn ip-btn-primary w-fit mt-3">
+              <a href={siteHref(bannerData?.acf?.section_1_fields?.button?.url)} className="ip-btn ip-btn-primary w-fit mt-3">
                 {bannerData?.acf?.section_1_fields?.button?.title} <span>→</span>
               </a>
             </div>
@@ -233,7 +234,7 @@ export default function HomeClient({ bannerData }) {
           <p className="w-full px-2 lg:px-0 text-[16px] leading-5 lg:w-[695px] text-center lg:text-[22px] lg:leading-9.25 tracking-[-0.65px]">
             {bannerData?.acf?.section_1_fields?.description}
           </p>
-          <a href="/contact" className="ip-btn ip-btn-primary w-fit mt-3">
+          <a href="/contact/" className="ip-btn ip-btn-primary w-fit mt-3">
             {bannerData?.acf?.section_1_fields?.button?.title} <span>→</span>
           </a>
         </div>
@@ -284,7 +285,7 @@ export default function HomeClient({ bannerData }) {
                   <div className="absolute inset-0 bg-blue-900/75 flex flex-col items-center justify-center px-6 text-center gap-[36px]">
                     <h3 className="text-4xl font-extrabold text-white">{bannerData?.acf?.section_2_fields?.middle_box?.heading}</h3>
                     <p className="text-blue-100 text-[22px] w-[432px] 2xl:w-[350px]">{bannerData?.acf?.section_2_fields?.middle_box?.description}</p>
-                    <a href={bannerData?.acf?.section_2_fields?.middle_box?.button?.url} className="ip-btn ip-btn-primary w-fit mt-3">
+                    <a href={siteHref(bannerData?.acf?.section_2_fields?.middle_box?.button?.url)} className="ip-btn ip-btn-primary w-fit mt-3">
                       {bannerData?.acf?.section_2_fields?.middle_box?.button?.title} <span>→</span>
                     </a>
                   </div>
@@ -318,7 +319,7 @@ export default function HomeClient({ bannerData }) {
               <div className="absolute inset-0 bg-blue-900/75 flex flex-col items-center justify-center px-6 text-center gap-[36px]">
                 <h3 className="text-4xl font-extrabold text-white uppercase">{bannerData?.acf?.section_2_fields?.middle_box?.heading}</h3>
                 <p className="text-blue-100 text-[16px] w-10/12 text-center">{bannerData?.acf?.section_2_fields?.middle_box?.description}</p>
-                <a href={bannerData?.acf?.section_2_fields?.middle_box?.button?.url} className="ip-btn ip-btn-primary w-fit mt-3">
+                <a href={siteHref(bannerData?.acf?.section_2_fields?.middle_box?.button?.url)} className="ip-btn ip-btn-primary w-fit mt-3">
                   {bannerData?.acf?.section_2_fields?.middle_box?.button?.title} <span>→</span>
                 </a>
               </div>
@@ -360,7 +361,7 @@ export default function HomeClient({ bannerData }) {
                     <h2 className="text-[#003777] s-4-heading-change text-[24px] text-center font-extrabold">{hoverData.heading}</h2>
                     <p className="text-[#003777] s-4-para-change text-center !text-[18px]">{hoverData.para}</p>
                     <div className="m-auto flex justify-center">
-                      <a href={hoverData.button_url} className="flex flex-col justify-center items-center w-[223px] h-[54px] rounded-full bg-[#003777]! text-white! hover:bg-white! hover:text-[#003777]! border border-[#003777] transition-all! duration-500!">
+                      <a href={siteHref(hoverData.button_url)} className="flex flex-col justify-center items-center w-[223px] h-[54px] rounded-full bg-[#003777]! text-white! hover:bg-white! hover:text-[#003777]! border border-[#003777] transition-all! duration-500!">
                         {hoverData.button_title}
                       </a>
                     </div>
@@ -400,7 +401,7 @@ export default function HomeClient({ bannerData }) {
             <p className="text-[16px] lg:text-[26px] text-white -tracking-[0.65px] lg:leading-[37px] 4xl:w-[694px]">
               {bannerData?.acf?.section_4_fields?.left_top_box?.description}
             </p>
-            <a href={bannerData?.acf?.section_4_fields?.left_top_box?.button?.url} className="ip-btn ip-btn-outline w-fit">
+            <a href={siteHref(bannerData?.acf?.section_4_fields?.left_top_box?.button?.url)} className="ip-btn ip-btn-outline w-fit">
               {bannerData?.acf?.section_4_fields?.left_top_box?.button?.title} <span>→</span>
             </a>
           </div>
@@ -418,7 +419,7 @@ export default function HomeClient({ bannerData }) {
           <p className="relative s-5-p text-[16px] lg:text-[26px] text-white -tracking-[0.65px] lg:leading-[37px] 4xl:w-[694px] lg:opacity-0 lg:translate-y-[500px]">
             {bannerData?.acf?.section_4_fields?.right_box?.description}
           </p>
-          <a href={bannerData?.acf?.section_4_fields?.right_box?.button?.url} className="ip-btn ip-btn-outline w-fit">
+          <a href={siteHref(bannerData?.acf?.section_4_fields?.right_box?.button?.url)} className="ip-btn ip-btn-outline w-fit">
             {bannerData?.acf?.section_4_fields?.right_box?.button?.title} <span>→</span>
           </a>
         </div>

@@ -27,13 +27,13 @@ export default function Header() {
 
   const navLinks = [
     { to: '/', label: 'Home' },
-    { to: '/about', label: 'About Us' },
-    { to: '/areas', label: 'Areas of Focus' },
-    { to: '/plans', label: 'Our Plans' },
-    { to: '/process', label: 'Process' },
-    { to: '/systems', label: 'Systems' },
-    { to: '/blog', label: 'Blog' },
-    { to: '/contact', label: 'Contact Us' },
+    { to: '/about/', label: 'About Us' },
+    { to: '/areas/', label: 'Areas of Focus' },
+    { to: '/plans/', label: 'Our Plans' },
+    { to: '/process/', label: 'Process' },
+    { to: '/systems/', label: 'Systems' },
+    { to: '/blog/', label: 'Blog' },
+    { to: '/contact/', label: 'Contact Us' },
   ]
 
   return (
@@ -46,10 +46,10 @@ export default function Header() {
         {/* Desktop left nav */}
         <nav className="hidden lg:flex space-x-[30px]">
           <Link href="/" className={`${animatedUnderlineClass} hover:text-[#003777] text-gray-800 font-bold text-md transition-colors capitalize`}>Home</Link>
-          <Link href="/about" className={`${animatedUnderlineClass} hover:text-[#003777] text-gray-800 font-bold text-md transition-colors capitalize`}>About Us</Link>
-          <Link href="/areas" className={`${animatedUnderlineClass} hover:text-[#003777] text-gray-800 font-bold text-md transition-colors capitalize`}>Areas of Focus</Link>
-          <Link href="/plans" className={`${animatedUnderlineClass} hover:text-[#003777] text-gray-800 font-bold text-md transition-colors capitalize`}>Our Plans</Link>
-          <Link href="/blog" className={`${animatedUnderlineClass} hover:text-[#003777] text-gray-800 font-bold text-md transition-colors capitalize`}>Blog</Link>
+          <Link href="/about/" className={`${animatedUnderlineClass} hover:text-[#003777] text-gray-800 font-bold text-md transition-colors capitalize`}>About Us</Link>
+          <Link href="/areas/" className={`${animatedUnderlineClass} hover:text-[#003777] text-gray-800 font-bold text-md transition-colors capitalize`}>Areas of Focus</Link>
+          <Link href="/plans/" className={`${animatedUnderlineClass} hover:text-[#003777] text-gray-800 font-bold text-md transition-colors capitalize`}>Our Plans</Link>
+          <Link href="/blog/" className={`${animatedUnderlineClass} hover:text-[#003777] text-gray-800 font-bold text-md transition-colors capitalize`}>Blog</Link>
         </nav>
 
         {/* Logo */}
@@ -68,10 +68,10 @@ export default function Header() {
         {/* Desktop right nav + CTA */}
         <div className="hidden lg:flex items-center space-x-[20px]">
           <nav className="flex space-x-[30px]">
-            <Link href="/how-it-works" className={`${animatedUnderlineClass} hover:text-[#003777] text-gray-800 font-bold text-md transition-colors capitalize`}>How it works</Link>
-            <Link href="/process" className={`${animatedUnderlineClass} hover:text-[#003777] text-gray-800 font-bold text-md transition-colors capitalize`}>Process</Link>
-            <Link href="/faq" className={`${animatedUnderlineClass} hover:text-[#003777] text-gray-800 font-bold text-md transition-colors capitalize`}>Faqs</Link>
-            <Link href="/contact" className={`${animatedUnderlineClass} hover:text-[#003777] text-gray-800 font-bold text-md transition-colors capitalize`}>Contact Us</Link>
+            <Link href="/how-it-works/" className={`${animatedUnderlineClass} hover:text-[#003777] text-gray-800 font-bold text-md transition-colors capitalize`}>How it works</Link>
+            <Link href="/process/" className={`${animatedUnderlineClass} hover:text-[#003777] text-gray-800 font-bold text-md transition-colors capitalize`}>Process</Link>
+            <Link href="/faq/" className={`${animatedUnderlineClass} hover:text-[#003777] text-gray-800 font-bold text-md transition-colors capitalize`}>Faqs</Link>
+            <Link href="/contact/" className={`${animatedUnderlineClass} hover:text-[#003777] text-gray-800 font-bold text-md transition-colors capitalize`}>Contact Us</Link>
           </nav>
           <a
             href="/#get-in-touch"

@@ -1708,3 +1708,55 @@ button:focus-visible {
     max-height: 300px;
   }
 }
+/* --- Blog pagination (server-rendered links to every listing page) --- */
+.blog-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 56px;
+}
+
+.blog-pagination-pages {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.blog-pagination-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 55, 119, 0.15);
+  background: #ffffff;
+  color: #003777;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.blog-pagination-step {
+  text-transform: uppercase;
+  padding: 0 20px;
+}
+
+a.blog-pagination-link:hover {
+  border-color: #003777;
+  color: #0E3CF6;
+}
+
+.blog-pagination-link.is-current {
+  background: #003777;
+  border-color: #003777;
+  color: #ffffff;
+}

@@ -4,6 +4,7 @@ import SectionReveal from '@/components/SectionReveal'
 import GetInTouch from '@/components/GetInTouch'
 import { fetchPageBySlug } from "@/lib/api";
 import { canonicalFor } from '@/lib/metadata'
+import { siteHref } from '@/lib/links'
 
 // Re-check WordPress for changes once every 24 hours (see lib/api.js).
 export const revalidate = 86400
@@ -118,8 +119,8 @@ export default async function AreasPage() {
               ))}
             </div>
             <div className="sr-item flex flex-col sm:flex-row items-center gap-4 justify-center">
-              <a href={data?.acf?.section_3_fields?.button_1.url} className="ip-btn ip-btn-outline">{data?.acf?.section_3_fields?.button_1.title} <span>→</span></a>
-              <a href={data?.acf?.section_3_fields?.button_2.url} className="ip-btn ip-btn-outline w-fit">{data?.acf?.section_3_fields?.button_2.title} <span>→</span></a>
+              <a href={siteHref(data?.acf?.section_3_fields?.button_1.url)} className="ip-btn ip-btn-outline">{data?.acf?.section_3_fields?.button_1.title} <span>→</span></a>
+              <a href={siteHref(data?.acf?.section_3_fields?.button_2.url)} className="ip-btn ip-btn-outline w-fit">{data?.acf?.section_3_fields?.button_2.title} <span>→</span></a>
             </div>
           </SectionReveal>
         </div>

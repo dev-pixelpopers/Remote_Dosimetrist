@@ -62,16 +62,16 @@ export default function Footer() {
           <div className="flex justify-center md:justify-start space-x-12 pt-8 md:pt-14 mx-auto">
             <div className="flex flex-col space-y-4 text-xs font-bold tracking-widest text-[#595959] uppercase">
               <Link href="/" className="hover:text-[#003777]">Home</Link>
-              <Link href="/about" className="hover:text-[#003777]">About</Link>
-              <Link href="/areas" className="hover:text-[#003777]">Areas of Focus</Link>
-              <Link href="/plans" className="hover:text-[#003777]">Our Plans</Link>
+              <Link href="/about/" className="hover:text-[#003777]">About</Link>
+              <Link href="/areas/" className="hover:text-[#003777]">Areas of Focus</Link>
+              <Link href="/plans/" className="hover:text-[#003777]">Our Plans</Link>
             </div>
             <div className="flex flex-col space-y-4 text-xs font-bold tracking-widest text-[#595959] uppercase">
-              <Link href="/process" className="hover:text-[#003777]">Process</Link>
-              <Link href="/systems" className="hover:text-[#003777]">Systems</Link>
-              <Link href="/how-it-works" className="hover:text-[#003777]">How it Works</Link>
+              <Link href="/process/" className="hover:text-[#003777]">Process</Link>
+              <Link href="/systems/" className="hover:text-[#003777]">Systems</Link>
+              <Link href="/how-it-works/" className="hover:text-[#003777]">How it Works</Link>
               <Link href="/faq/" className="hover:text-[#003777]">FAQ</Link>
-              <Link href="/contact" className="hover:text-[#003777]">Contact</Link>
+              <Link href="/contact/" className="hover:text-[#003777]">Contact</Link>
             </div>
           </div>
 
